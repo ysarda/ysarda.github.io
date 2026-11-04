@@ -33,6 +33,24 @@ body {
   }
 }
 
+// Viewport-sized ASCII layer (see ascii.js): cursor glow and black hole.
+#ascii-field {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -1;
+  pointer-events: none;
+}
+
+// While the black hole is open, don't let the hold start a text selection.
+body.black-hole {
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grabbing;
+}
+
 .header {
   z-index: 1;
   text-align: center;

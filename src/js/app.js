@@ -124,6 +124,7 @@ document.addEventListener("DOMContentLoaded", function () {
   particlesJS('page-particles', particleConfig);
 
   var layer = window.pJSDom[window.pJSDom.length - 1].pJS;
+  window.pageParticles = layer; /* the black hole in ascii.js pulls on these */
   window.addEventListener('mousemove', function (e) {
     var m = layer.interactivity.mouse;
     var ratio = layer.canvas.pxratio || 1;
