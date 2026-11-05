@@ -11,9 +11,6 @@
  * particles in. Releasing sends out a shockwave.
  */
 document.addEventListener("DOMContentLoaded", function () {
-  /* nothing here is worth showing without motion */
-  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) { return; }
-
   var RAMP = " .:-=+*#%@";
   var CELL_W = 12;
   var CELL_H = 20;
