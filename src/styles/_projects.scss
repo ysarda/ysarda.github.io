@@ -161,6 +161,183 @@
   }
 }
 
+// Inline rollout viewer (assets/demo/looped-demo.js), in the image column of its card
+.demo-stage {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: 6px;
+  overflow: hidden;
+  touch-action: none;
+  background: $overlay;
+  canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    outline: none;
+    cursor: grab;
+  }
+}
+
+.demo-status {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: $text-muted;
+  font-size: $fs-small;
+  &[hidden] {
+    display: none;
+  }
+}
+
+.demo-transport {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.demo-play {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 1px solid $overlay-strong;
+  border-radius: 50%;
+  background-color: transparent;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  // pause bars by default, a play triangle when paused
+  background-image: linear-gradient($text, $text), linear-gradient($text, $text);
+  background-size: 3px 10px, 3px 10px;
+  background-position: 10px center, 15px center;
+  background-repeat: no-repeat;
+  &.paused {
+    background-image: none;
+    &::after {
+      content: '';
+      display: block;
+      margin-left: 11px;
+      border-style: solid;
+      border-width: 5px 0 5px 8px;
+      border-color: transparent transparent transparent $text;
+    }
+  }
+  &:hover {
+    background-color: $overlay;
+  }
+  &:focus-visible {
+    outline: 2px solid $text;
+    outline-offset: 2px;
+  }
+}
+
+.demo-scrub {
+  flex: 1;
+  min-width: 0;
+  height: 4px;
+  margin: 0;
+  border-radius: 2px;
+  background: linear-gradient($text, $text) 0 / var(--progress, 0%) 100% no-repeat, $overlay-strong;
+  -webkit-appearance: none;
+  appearance: none;
+  cursor: pointer;
+  &::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: $text;
+  }
+  &::-moz-range-thumb {
+    width: 12px;
+    height: 12px;
+    border: 0;
+    border-radius: 50%;
+    background: $text;
+  }
+  &:focus-visible {
+    outline: 2px solid $text;
+    outline-offset: 4px;
+  }
+}
+
+.demo-readout {
+  flex: none;
+  min-width: 6.5em;
+  color: $text-muted;
+  font-size: $fs-small;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.demo-field {
+  margin-top: 1rem;
+}
+
+.demo-label {
+  display: block;
+  margin-bottom: 4px;
+  color: $text-muted;
+  font-size: $fs-small;
+}
+
+// segmented buttons in the style of the card's tabs
+.demo-seg {
+  display: inline-flex;
+  flex-wrap: wrap;
+  border: 1px solid $overlay;
+  border-radius: 4px;
+  overflow: hidden;
+  button {
+    padding: 6px 10px;
+    background: transparent;
+    border: none;
+    color: $text-muted;
+    font-family: inherit;
+    font-size: $fs-small;
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    &:hover {
+      color: $text;
+    }
+    &.active {
+      background-color: $overlay;
+      color: $text;
+      box-shadow: inset 0 -2px 0 $text;
+    }
+    &:focus-visible {
+      outline: 2px solid $text;
+      outline-offset: -2px;
+    }
+  }
+}
+
+.demo-note {
+  margin-top: 1rem;
+  color: $text-muted;
+  font-size: $fs-small;
+}
+
+.demo-reset {
+  margin-left: 4px;
+  padding: 2px 8px;
+  background-color: $overlay;
+  border: none;
+  border-radius: 4px;
+  color: $text;
+  font-family: inherit;
+  font-size: $fs-small;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  &:hover {
+    background-color: $overlay-strong;
+  }
+}
+
 .project-link {
   display: inline-block;
   margin: 10px 0px;

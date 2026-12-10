@@ -212,6 +212,86 @@
     <p> Personal project on blended wing VTOL drones and autonomous flight. </p>
   </div>
 </a> -->
+<!-- Looped RigidFormer Project Card -->
+<div class="user-projects" id="project-looped">
+  <div class="tab-container" id="tabs-looped">
+    <button class="tab-button active" data-tab="image" onclick="return switchTab('looped', 'image', event)">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+        <circle cx="8.5" cy="8.5" r="1.5"></circle>
+        <polyline points="21 15 16 10 5 21"></polyline>
+      </svg>
+      Preview
+    </button>
+    <button class="tab-button" data-tab="demo" onclick="import('/assets/demo/looped-demo.js'); return switchTab('looped', 'demo', event)">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polygon points="5 3 19 12 5 21 5 3"></polygon>
+      </svg>
+      Demo
+    </button>
+    <button class="tab-button" data-tab="report" onclick="window.open('/assets/files/LoopedRigidFormer.pdf', '_blank'); return false;">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+        <polyline points="14 2 14 8 20 8"></polyline>
+        <line x1="16" y1="13" x2="8" y2="13"></line>
+        <line x1="16" y1="17" x2="8" y2="17"></line>
+        <polyline points="10 9 9 9 8 9"></polyline>
+      </svg>
+      Report
+    </button>
+    <button class="tab-button" data-tab="code" onclick="window.open('https://github.com/ysarda/looped-rigidformer', '_blank'); return false;">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="16 18 22 12 16 6"></polyline>
+        <polyline points="8 6 2 12 8 18"></polyline>
+      </svg>
+      Code
+    </button>
+    <a href="https://github.com/ysarda/looped-rigidformer" class="tab-learn-more" onclick="handleLearnMoreClick(event)">Learn More</a>
+  </div>
+
+  <div id="looped-image" class="tab-content active">
+    <div class="images-left">
+      <img alt="objects falling in a rollout predicted by the looped model" src="{{ "/assets/img/looped-rigidformer-tile.jpg" | prepend: site.baseurl }}" />
+    </div>
+    <div class="contents-right">
+      <h3>Looped RigidFormer</h3>
+      <ul>
+        <li> Learned Simulation </li>
+        <li> Looped Transformers </li>
+      </ul>
+      <p> Looped transformer decoders for learned rigid-body simulation. </p>
+    </div>
+    <div class="clear"></div>
+  </div>
+
+  <!-- Demo Tab Content: a live rollout viewer, loaded by the Demo tab button -->
+  <div id="looped-demo" class="tab-content">
+    <div class="images-left">
+      <div class="demo-stage">
+        <canvas aria-label="3D view of the predicted rollout: drag to orbit"></canvas>
+        <div class="demo-status">Loading…</div>
+      </div>
+      <div class="demo-transport">
+        <button class="demo-play" type="button" aria-label="Pause"></button>
+        <input class="demo-scrub" type="range" min="0" max="1" step="1" value="0" aria-label="Frame">
+        <span class="demo-readout">frame 0</span>
+      </div>
+    </div>
+    <div class="contents-right">
+      <h3>Looped RigidFormer</h3>
+      <div class="demo-field"><span class="demo-label">Test scene</span><div class="demo-seg" data-seg="scene"></div></div>
+      <div class="demo-field"><span class="demo-label">Step size</span><div class="demo-seg" data-seg="step"></div></div>
+      <div class="demo-field"><span class="demo-label">Ground truth</span><div class="demo-seg" data-seg="truth"></div></div>
+      <p class="demo-note"> The model's own rollout from four given frames. Drag to orbit; click the view, then scroll to zoom. <button class="demo-reset" type="button">Reset camera</button></p>
+    </div>
+    <div class="clear"></div>
+  </div>
+  <script type="importmap">
+  { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+                 "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }
+  </script>
+</div>
+
 <!-- RASR Project Card -->
 <div class="user-projects" id="project-rasr">
   <div class="tab-container" id="tabs-rasr">
