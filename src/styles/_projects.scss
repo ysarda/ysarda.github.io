@@ -161,7 +161,56 @@
   }
 }
 
-// Inline rollout viewer (assets/demo/looped-demo.js), in the image column of its card
+// Inline rollout viewer (assets/demo/looped-demo.js), in the image column of its card.
+// While the demo is open its card breaks out of the content column (centred on it, so the
+// card's margin transition animates the expansion) and the viewer takes most of the width.
+// The columns animate with keyframes because the tab appears from display: none, where a
+// transition would have no starting width; .4s ease matches the card's own transition.
+$demo-card-width: min(1500px, 96vw);
+
+.user-projects:has(.tab-content.active .demo-stage) {
+  margin-left: calc((100% - #{$demo-card-width}) / 2);
+  margin-right: calc((100% - #{$demo-card-width}) / 2);
+  .images-left {
+    width: 72%;
+    animation: demo-grow-view .4s ease;
+  }
+  .contents-right {
+    width: 28%;
+    animation: demo-grow-side .4s ease;
+  }
+}
+
+// The way back: the preview starts at the demo's column widths, with the transport bar's height
+// (10px margin + 30px button) as padding, and shrinks with the card.
+// Only side by side: stacked columns don't change width.
+@media only screen and (min-width: $bp-stack + 1) {
+  .user-projects.demo-closing {
+    .tab-content.active .images-left {
+      animation: demo-shrink-view .4s ease;
+    }
+    .tab-content.active .contents-right {
+      animation: demo-shrink-side .4s ease;
+    }
+  }
+}
+
+@keyframes demo-shrink-view {
+  from { width: 72%; padding-bottom: 40px; }
+}
+
+@keyframes demo-shrink-side {
+  from { width: 28%; }
+}
+
+@keyframes demo-grow-view {
+  from { width: 45%; }
+}
+
+@keyframes demo-grow-side {
+  from { width: 55%; }
+}
+
 .demo-stage {
   position: relative;
   aspect-ratio: 16 / 9;
@@ -323,8 +372,8 @@
 }
 
 .demo-reset {
-  margin-left: 4px;
-  padding: 2px 8px;
+  flex: none;
+  padding: 6px 10px;
   background-color: $overlay;
   border: none;
   border-radius: 4px;
@@ -369,9 +418,12 @@
 
 @media only screen and (max-width: $bp-stack) {
   .images-left,
-  .contents-right {
+  .contents-right,
+  .user-projects:has(.tab-content.active .demo-stage) .images-left,
+  .user-projects:has(.tab-content.active .demo-stage) .contents-right {
     float: none;
     width: 100%;
+    animation: none;
   }
   .contents-right {
     padding-left: 10px;

@@ -341,8 +341,8 @@ try {
     shownFrame = -1;
     applyTime();
   });
-  // open on the scene in the card's preview image
-  state.scene = Math.max(0, data.scenes.findIndex((s) => s.id === 'movi_908'));
+  // the data lists scenes cleanest first, so this opens on the one with the least objects passing through each other
+  state.scene = 0;
   segmented('scene', data.scenes.map((s, i) => ({ label: s.id.replace(/^movi_/, ''), value: i })),
     (v) => v === state.scene, (v) => { state.scene = v; buildScene(); });
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) setPlaying(false);

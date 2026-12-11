@@ -4,12 +4,11 @@
    "name": "MOVi-A",
    "file": "movi-a.json",
    "scenes": [
-    "movi_152",
-    "movi_327",
-    "movi_1028",
-    "movi_82",
-    "movi_908",
-    "movi_1144"
+    "movi_437",
+    "movi_1021",
+    "movi_652",
+    "movi_172",
+    "movi_724"
    ]
   }
  ]

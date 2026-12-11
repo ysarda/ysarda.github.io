@@ -38,6 +38,16 @@
       return true;
     }
     
+    // Leaving the demo, start the preview at the demo's size so the card shrinks back in one motion
+    function closeDemo(projectId, event) {
+      var card = document.getElementById('project-' + projectId);
+      if (document.getElementById(projectId + '-demo').classList.contains('active')) {
+        card.classList.add('demo-closing');
+        card.addEventListener('animationend', function () { card.classList.remove('demo-closing'); }, { once: true });
+      }
+      return switchTab(projectId, 'image', event);
+    }
+
     // Function to allow clicking on Learn More without triggering the parent link
     function handleLearnMoreClick(event) {
       if(event) {
@@ -56,7 +66,9 @@
           // Get the current project card
           var projectId = this.closest('.tab-container').id.replace('tabs-', '');
           var projectCard = document.getElementById('project-' + projectId);
-          
+          // the demo card animates its own size, and a held height would make it shrink in two steps
+          if (projectCard.querySelector('.demo-stage')) return;
+
           // Get the current height before switching tabs
           var currentHeight = projectCard.offsetHeight;
           
@@ -215,7 +227,7 @@
 <!-- Looped RigidFormer Project Card -->
 <div class="user-projects" id="project-looped">
   <div class="tab-container" id="tabs-looped">
-    <button class="tab-button active" data-tab="image" onclick="return switchTab('looped', 'image', event)">
+    <button class="tab-button active" data-tab="image" onclick="return closeDemo('looped', event)">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
         <circle cx="8.5" cy="8.5" r="1.5"></circle>
@@ -268,6 +280,7 @@
         <button class="demo-play" type="button" aria-label="Pause"></button>
         <input class="demo-scrub" type="range" min="0" max="1" step="1" value="0" aria-label="Frame">
         <span class="demo-readout">frame 0</span>
+        <button class="demo-reset" type="button">Reset camera</button>
       </div>
     </div>
     <div class="contents-right">
@@ -275,7 +288,7 @@
       <div class="demo-field"><span class="demo-label">Test scene</span><div class="demo-seg" data-seg="scene"></div></div>
       <div class="demo-field"><span class="demo-label">Step size</span><div class="demo-seg" data-seg="step"></div></div>
       <div class="demo-field"><span class="demo-label">Ground truth</span><div class="demo-seg" data-seg="truth"></div></div>
-      <p class="demo-note"> The model's own rollout from four given frames. Drag to orbit; click the view, then scroll to zoom. <button class="demo-reset" type="button">Reset camera</button></p>
+      <p class="demo-note"> The model's own rollout from four given frames. Drag to orbit; click the view, then scroll to zoom. </p>
     </div>
     <div class="clear"></div>
   </div>
